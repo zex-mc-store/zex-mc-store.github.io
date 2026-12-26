@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZEX-MC | متجر الرتب</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f2f6fd;--card:#fff;--ink:#0b1b3a;--mut:#53648a;--line:#d6e2f7;--blue:#1d5fd6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1428;--card:#111f3b;--ink:#eef5ff;--mut:#9db2d8;--line:#213559;--blue:#3b82f6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1428;--card:#111f3b;--ink:#eef5ff;--mut:#9db2d8;--line:#213559;--blue:#3b82f6}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 Tajawal,Tahoma,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 16px;text-align:center}
+h1,h2,h3{font-family:Lalezar,Tahoma,sans-serif;font-weight:400;line-height:1.4}
+h1{font-size:3.5rem;color:var(--blue);direction:ltr}
+h2{font-size:1.8rem;margin:0 0 16px}
+h3{font-size:2rem;unicode-bidi:plaintext}
+p,small{color:var(--mut)}
+#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 28px}
+#sub{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+button,a.btn{font:700 1rem Tajawal,Tahoma,sans-serif;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border:0;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
+nav a.btn{background:none;color:var(--ink);padding:6px 4px}
+nav a[aria-current]{background:var(--blue);color:#fff}
+#ranks,#kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:700px){#ranks,#kits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rank,.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 12px}
+.rank{display:flex;flex-direction:column;gap:12px}
+.rank button{margin-top:auto}
+.price{font:2rem Lalezar,Tahoma,sans-serif;color:var(--blue)}
+details{font-size:.9rem}summary{cursor:pointer;min-height:36px;color:var(--mut)}details ul{list-style:none;padding:0}
+.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+footer{margin-top:40px;font-size:.85rem;color:var(--mut)}footer a{color:var(--mut)}
+main{max-width:1000px}
+#hero{display:grid;gap:12px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c),#fff 22%),color-mix(in srgb,var(--c),#000 45%));color:#fff;border-radius:28px;padding:28px 20px;margin-bottom:20px;transition:background .3s}
+@media(min-width:700px){#hero{grid-template-columns:1fr 1.2fr .8fr;align-items:center;min-height:460px}.arrows{grid-column:1/-1}.hText{text-align:right}}
+#hero p{color:#fff}#hName{font-size:3.6rem;direction:ltr;margin:0}#hPrice{font:4rem Lalezar,Tahoma,sans-serif}
+#hero button{background:#fff;color:#10203f;border-radius:99px}
+#dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#hero #dots button{background:#0004;color:#fff;font-size:.85rem;padding:4px 10px}
+#hero #dots button[aria-pressed=true]{background:#fff;color:#10203f}
+.arrows{display:flex;gap:10px;justify-content:center}#hero .arrows button{width:48px;font-size:1.6rem}
+.stage{height:250px;display:grid;place-content:center;justify-items:center;perspective:900px}
+.cube{width:120px;height:120px;position:relative;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(45deg);animation:float 4s ease-in-out infinite}
+.cube i{position:absolute;inset:0;background:conic-gradient(var(--c) 25%,color-mix(in srgb,var(--c),#fff 45%) 0 50%,var(--c) 0 75%,color-mix(in srgb,var(--c),#000 25%) 0) 0 0/40px 40px;border:3px solid #fff8}
+.cube i:nth-child(1){transform:translateZ(60px)}
+.cube i:nth-child(2){transform:rotateY(-90deg) translateZ(60px);filter:brightness(.7)}
+.cube i:nth-child(3){transform:rotateX(90deg) translateZ(60px);filter:brightness(1.3)}
+.shade{width:150px;height:22px;margin-top:60px;border-radius:50%;background:#0008;filter:blur(10px)}
+@keyframes float{50%{translate:0 -14px}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}}
+#nav{border-radius:99px}#nav a{border-radius:99px}
+.home main{max-width:none;padding:0 0 24px}
+.home .top{position:absolute;top:env(safe-area-inset-top,0px);inset-inline:0;z-index:2;padding:8px 16px}
+.home .top h1{color:#fff;font-size:2.6rem}.home #nav{max-width:600px;margin:4px auto}
+.home #hero{border-radius:0;margin:0;min-height:100vh;min-height:100svh;padding:160px 20px 24px;align-content:center}
+.home .info{margin:0 16px}.home footer{padding:0 16px}
+.home .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;direction:ltr}
+.home .top h1{font-size:1.8rem}.home #nav{direction:rtl;margin:0 auto;background:#0004;border:0;min-width:300px}
+.home #nav a{color:#fff;font-size:.9rem}.home #nav a[aria-current]{background:#fff;color:#10203f}
+.home #hero{position:relative;direction:ltr;padding:120px 6vw 40px}
+.hText,.hSide,.stage{direction:rtl}.arrows{justify-content:flex-start;direction:ltr;margin-bottom:16px}
+#hero .arrows button{width:40px;min-height:40px;padding:0;background:#0004;color:#fff}
+#hName{font-size:clamp(3rem,7vw,5rem)}#hDesc{font-size:.95rem;margin:10px 0 20px}
+#hero #dots button{width:62px;height:62px;border-radius:50%;padding:0;font-size:.8rem}
+.tag{font:1.5rem/1.4 Lalezar,Tahoma,sans-serif;text-align:center;margin-top:12px}
+.stage .cube{width:170px;height:170px}.stage .cube i:nth-child(1){transform:translateZ(85px)}.stage .cube i:nth-child(2){transform:rotateY(-90deg) translateZ(85px)}.stage .cube i:nth-child(3){transform:rotateX(90deg) translateZ(85px)}
+.stage{height:auto;min-height:340px;padding-top:40px}
+#hero #thumb{justify-self:end;width:76px;height:76px;border-radius:18px;border:3px solid #fff;font:700 .85rem Tajawal,sans-serif;color:#fff}
+@media(min-width:700px){#hero #thumb{position:absolute;right:24px;bottom:24px}.hText{text-align:left}#hDesc,#hName{text-align:left}}
+body{--c:#1d5fd6;color:#fff;min-height:100svh;background:#10203f;transition:background .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c),#fff 22%),color-mix(in srgb,var(--c),#000 45%))}
+body,.home #hero{background:transparent}
+p,small,footer,footer a,summary{color:#fff}
+[data-p="cart"],[data-p="help"]{max-width:640px;margin:auto;padding:130px 16px 40px;min-height:85svh}
+[data-p="cart"] .line,[data-p="help"]{text-align:center}
+[data-p="cart"] .line{background:#0004;border:0;border-radius:20px}
+[data-p="cart"] .btn,[data-p="cart"] button,[data-p="help"] .btn{background:#fff;color:#10203f;border-radius:99px}
+[data-p="cart"] h2,[data-p="help"] h2{font-size:3rem}
+button,a.btn{transition:transform .12s}button:active,a.btn:active{transform:scale(.92)}
+.cube.spin{animation:spin .7s ease-out}@keyframes spin{from{transform:rotateX(-25deg) rotateY(-315deg) scale(.5)}}
+.in{animation:in .45s ease-out}@keyframes in{from{opacity:0;translate:0 18px}}
+#snd{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;background:#0007;color:#fff;border:0}
+#toast{position:fixed;inset-inline:0;bottom:80px;margin:auto;width:max-content;max-width:90%;background:#fff;color:#10203f;padding:10px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.cube.spin,.in{animation:none}}
+.px{position:fixed;width:10px;height:10px;pointer-events:none;background:#fff;z-index:9}
+.sky{z-index:-1;top:100%;opacity:.35;animation:rise linear infinite}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+.tag,#thumb{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{translate:0 -8px}}
+#hPrice.in{animation:pop .5s ease-out}@keyframes pop{0%{scale:.4;opacity:0}70%{scale:1.15}}
+.shade{animation:sh 4s ease-in-out infinite}@keyframes sh{50%{scale:.8;opacity:.6}}
+#hero h2,#hero #hAdd{animation:in .6s ease-out}
+@media(prefers-reduced-motion:reduce){.sky,.tag,#thumb,.shade{animation:none}.sky{display:none}}
+.stage{position:relative}.fx{position:absolute;inset:0;pointer-events:none}
+.fx i{position:absolute;left:50%;top:45%}
+.r0 i{width:12px;height:12px;margin-left:var(--x);background:#ffb347;animation:ember 2.4s var(--d) ease-out infinite}
+@keyframes ember{from{translate:0 90px;opacity:1}to{translate:0 -170px;opacity:0;rotate:200deg}}
+.r1 i{width:4px;height:34px;background:#fff;margin:-17px 0 0 -2px;animation:spark 1.4s var(--d) ease-out infinite}
+@keyframes spark{from{transform:rotate(var(--a)) translateY(-90px) scaleY(.2)}to{transform:rotate(var(--a)) translateY(-190px);opacity:0}}
+.r2 i{width:18px;height:18px;margin:var(--y) 0 0 var(--x);background:#dffaff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.6s var(--d) infinite}
+@keyframes twinkle{0%,100%{scale:0}50%{scale:1.6;rotate:90deg}}
+.r3 i{width:18px;height:18px;margin:-9px;background:#7dffb0;box-shadow:0 0 16px #7dffb0;animation:orbit 3s var(--d) linear infinite}
+@keyframes orbit{from{transform:rotate(0) translateX(150px) rotate(0)}to{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
+.r3::before,.r3::after{content:"";position:absolute;left:50%;top:45%;width:240px;height:240px;margin:-120px;border:3px solid #7dffb0;border-radius:50%;animation:wave 2.4s ease-out infinite}.r3::after{animation-delay:1.2s}
+@keyframes wave{from{scale:.5;opacity:1}to{scale:1.6;opacity:0}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
+.stage{isolation:isolate}
+.stage::after{content:"";position:absolute;left:50%;top:45%;width:460px;height:460px;margin:-230px;z-index:-1;pointer-events:none;background:repeating-conic-gradient(#ffd76a55 0 8deg,transparent 0 30deg);mask:radial-gradient(#000 10%,transparent 68%);-webkit-mask:radial-gradient(#000 10%,transparent 68%);animation:beams 18s linear infinite;opacity:var(--aura,.3)}
+@keyframes beams{to{rotate:360deg}}
+.stage::before{content:"";position:absolute;left:50%;top:0;width:var(--cw,70px);height:calc(var(--cw,70px)*.6);translate:-50%;opacity:var(--crown,0);background:linear-gradient(#fff3b0,#e8a900);clip-path:polygon(0 100%,0 15%,25% 55%,50% 0,75% 55%,100% 15%,100% 100%);animation:bob 3s ease-in-out infinite}
+.stage{padding-top:80px}
+#hName{color:#ffe28a;text-shadow:0 3px 0 #7a5200,0 0 24px #ffd76a99}
+@media(prefers-reduced-motion:reduce){.stage::before,.stage::after{animation:none}}
+.shoot{width:140px;height:3px;left:100%;background:linear-gradient(90deg,#fff,transparent);z-index:-1}
+#cartLink.bump{animation:bump .6s}@keyframes bump{30%{scale:1.3;rotate:-6deg}60%{rotate:6deg}}
+#hAdd{position:relative;overflow:hidden}#hAdd::after{content:"";position:absolute;top:0;bottom:0;width:30px;left:-40px;background:#ffd76a99;transform:skewX(-20deg);animation:shine 2.8s infinite}
+@keyframes shine{40%,100%{left:120%}}
+.stage{transition:transform .25s}
+@media(prefers-reduced-motion:reduce){#hAdd::after{display:none}}
+[data-p="admin"]{max-width:420px;margin:auto;padding:130px 16px 40px;min-height:85svh}
+#login,#panel{display:grid;gap:12px}input{font:inherit;padding:12px 16px;border:0;border-radius:99px;background:#fff;color:#10203f}
+[data-p="admin"] .btn{background:#fff;color:#10203f;border-radius:99px}
+</style>
+</head>
+<body>
+<div id="toast" role="status"></div>
+<a href="#admin" style="position:absolute;left:10px;top:calc(4px + env(safe-area-inset-top,0px));z-index:6;font-size:.75rem;color:#fff;background:#0007;padding:4px 12px;border-radius:99px;text-decoration:none">سجل دخول المالك</a>
+<main>
+<header class="top"><h1>ZEX-MC</h1>
+<nav id="nav"><a class="btn" href="#home">الرئيسية</a><a class="btn" href="#cart" id="cartLink">السلة</a><a class="btn" href="#help">الدعم الفني</a></nav></header>
+
+<section data-p="home">
+<div id="hero">
+<div class="hText"><div class="arrows"><button type="button" id="prev" aria-label="السابق">›</button><button type="button" id="next" aria-label="التالي">‹</button></div><h2 id="hName"></h2><p id="hDesc"></p><button type="button" id="hAdd"></button></div>
+<div class="stage"><div class="cube" aria-hidden="true"><i></i><i></i><i></i></div><div class="shade"></div><p class="tag">قوّتك تبدأ<br>من ZEX-MC</p></div>
+<button type="button" id="thumb"></button>
+<div class="hSide"><div id="hPrice" dir="ltr"></div><p>اختر رتبتك</p><div id="dots"></div></div>
+</div>
+
+</section>
+
+<section data-p="ranks kits">
+<nav id="sub"><a class="btn" href="#ranks">الرتب</a> <a class="btn" href="#kits">الكتات</a></nav>
+</section>
+<section data-p="ranks"><h2>الرتب</h2><div id="ranks"></div></section>
+<section data-p="kits"><h2>الكتات</h2><div id="kits"></div></section>
+
+<section data-p="cart"><h2>السلة</h2><div id="cartList"></div><p id="msg" role="status"></p></section>
+
+<section data-p="help"><h2>الدعم الفني</h2><p>ما وصلتك رتبتك أو عندك مشكلة بالدفع؟ افتح تذكرة في ديسكورد، واكتب اسمك في اللعبة ورقم العملية.</p><div id="support"></div></section>
+
+<section data-p="admin"><h2>دخول المالك</h2>
+<form id="login"><input id="em" type="email" required placeholder="الإيميل" autocomplete="username" dir="ltr"><input id="pw" type="password" required placeholder="الباسورد" autocomplete="current-password" dir="ltr"><button class="btn">دخول</button></form>
+<p id="lmsg" role="status"></p>
+<div id="panel" hidden><div id="stats"></div><a class="btn" href="https://creator.tebex.io" target="_blank" rel="noopener">المبيعات والأرباح والمشترين</a><a class="btn" href="https://dash.cloudflare.com" target="_blank" rel="noopener">إعدادات الحماية</a><button type="button" class="btn" id="out">خروج</button></div></section>
+<footer>متجر ZEX-MC غير تابع لشركة Mojang أو Microsoft.</footer>
+</main>
+<script>
+const DISCORD='https://discord.gg/SC2S9GEUg';
+const R=[
+{n:'VIP',p:3,ore:'الفحم',url:''},
+{n:'Prince',p:6,ore:'الحديد',url:''},
+{n:'King',p:10,ore:'الدايموند',url:''},
+{n:'ZEX',p:15,ore:'الإمرالد',url:'',extra:['طيران في السبون','تغيير ألوان رتبتك','بارتكلز في السبون']}];
+const K=[1,2,3,4].map(i=>({n:'كت '+i,p:i,url:''}));
+const $=i=>document.getElementById(i),cart=new Set();
+const price=r=>'$'+r.p;
+function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function btn(x,f){const b=el('button',x);b.type='button';b.onclick=f;return b}
+function link(x,u){const a=el('a',x,'btn');a.href=u;if(u[0]!=='#'){a.target='_blank';a.rel='noopener'}return a}
+function card(r){const d=el('div','','rank');d.append(el('h3',r.n));
+if(r.ore){const m=el('details'),u=el('ul');['وارب تجميع '+r.ore,'كت خاص كل 24 ساعة','رتبة فخمة في ماينكرافت وديسكورد',...(r.extra||[])].forEach(t=>u.append(el('li',t)));m.append(el('summary','المميزات'),u);d.append(m)}
+d.append(el('div',price(r),'price'),btn('أضف للسلة',e=>{cart.add(r);e.target.textContent='بالسلة ✓';draw()}));return d}
+R.forEach(r=>$('ranks').append(card(r)));K.forEach(k=>$('kits').append(card(k)));
+function draw(){const c=[...cart];
+$('cartLink').textContent='السلة'+(c.length?' ('+c.length+')':'');
+$('cartList').replaceChildren(...c.map(r=>{const l=el('div','','line');l.append(el('span',r.n+'  '+price(r)),r.url?link('ادفع',r.url):btn('ادفع',()=>{$('msg').textContent='الدفع ما تفعّل بعد.'}),btn('إزالة',()=>{cart.delete(r);document.querySelectorAll('.rank').forEach(d=>{if(d.firstChild.textContent===r.n)d.lastChild.textContent='أضف للسلة'});draw()}));return l}));
+if(!c.length)$('cartList').append(el('p','السلة فاضية.'),link('اختر رتبة','#home'))}
+$('support').append(DISCORD?link('سيرفر الديسكورد',DISCORD):el('small','رابط الديسكورد ينضاف قريباً.'));
+function route(){let h=location.hash.slice(1);if(!['home','cart','help','admin'].includes(h))h='home';
+document.querySelectorAll('[data-p]').forEach(s=>s.hidden=!s.dataset.p.split(' ').includes(h));
+document.querySelectorAll('nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);const on=t===h||(a.parentNode.id==='nav'&&t==='ranks'&&h==='kits');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
+function fx(n){let f=document.querySelector('.fx');if(!f){f=document.createElement('div');document.querySelector('.stage').append(f)}
+if(f.dataset.n==n)return;f.dataset.n=n;f.className='fx r'+n;
+f.replaceChildren(...Array.from({length:[14,12,14,8][n]},(_,k)=>{const e=document.createElement('i'),c=[14,12,14,8][n];
+e.style.setProperty('--d',-(k*(n===3?3:2.4)/c)+'s');e.style.setProperty('--a',k*360/c+'deg');e.style.setProperty('--x',((k*67)%260-130)+'px');e.style.setProperty('--y',((k*97)%260-130)+'px');return e}))}
+const COL=['#5b6472','#e8660c','#1d5fd6','#119a55'];let cur=0;
+function show(i){cur=(i+R.length)%R.length;const r=R[cur];document.body.style.setProperty('--c',COL[cur]);$('hName').textContent=r.n;$('hPrice').textContent=price(r);
+$('hDesc').textContent='وارب تجميع '+r.ore+'، كت كل 24 ساعة، ورتبة فخمة باللعبة والديسكورد.'+(r.extra?' ومعها طيران وألوان وبارتكلز بالسبون.':'');
+const nx=(cur+1)%R.length;$('thumb').textContent=R[nx].n;$('thumb').style.background=COL[nx];
+fx(cur);
+document.querySelector('.stage').style.setProperty('--cw','126px');document.querySelector('.stage').style.setProperty('--crown',cur===R.length-1?1:0);document.querySelector('.stage').style.setProperty('--aura',.25+cur*.25);
+$('hAdd').textContent=cart.has(r)?'بالسلة ✓':'أضف للسلة';
+$('dots').replaceChildren(...R.map((x,k)=>{const b=btn(x.n,()=>show(k));b.setAttribute('aria-pressed',k===cur);return b}))}
+$('hAdd').onclick=()=>{cart.add(R[cur]);draw();show(cur)};$('thumb').onclick=()=>show(cur+1);$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+document.body.classList.add('home');
+addEventListener('hashchange',()=>show(cur));show(cur);
+addEventListener('hashchange',route);draw();route();
+let ac,tm;
+function beep(f,d=.09,w=0){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function replay(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
+addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+if(t.id==='hAdd'){beep(660);beep(990,.14,.09);$('toast').textContent='انضافت للسلة ✓';$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),1600)}
+else beep(440,.06);
+if(['prev','next','thumb'].includes(t.id)||t.closest('#dots')){replay(document.querySelector('.cube'),'spin');replay(document.querySelector('.hText'),'in');replay(document.querySelector('.hSide'),'in');beep(196,.3,.05);beep(262,.3,.17);beep(392,.5,.29)}},true);
+addEventListener('hashchange',()=>document.querySelectorAll('[data-p]:not([hidden])').forEach(x=>replay(x,'in')));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function px(){const e=document.createElement('i');e.className='px';document.body.append(e);return e}
+if(!calm){for(let i=0;i<18;i++){const e=px();e.classList.add('sky');e.style.left=Math.random()*100+'%';e.style.animationDuration=7+Math.random()*9+'s';e.style.animationDelay=-Math.random()*14+'s';e.style.scale=.5+Math.random()}
+addEventListener('pointerdown',v=>{for(let i=0;i<10;i++){const e=px(),a=i*.628;e.style.left=v.clientX+'px';e.style.top=v.clientY+'px';e.animate([{opacity:1},{transform:`translate(${Math.cos(a)*60}px,${Math.sin(a)*60}px) rotate(180deg)`,opacity:0}],{duration:550,easing:'ease-out'}).onfinish=()=>e.remove()}})}
+document.querySelector('.cube').onclick=e=>{beep(520);beep(780,.1,.08);replay(e.currentTarget,'spin')};
+if(!calm){
+setInterval(()=>{if(document.hidden)return;const e=px();e.classList.add('shoot');e.style.top=Math.random()*60+'vh';e.animate([{transform:'rotate(-18deg) translateX(0)'},{transform:'rotate(-18deg) translateX(-140vw)'}],{duration:1300}).onfinish=()=>e.remove()},2500);
+const st=document.querySelector('.stage');
+addEventListener('pointermove',v=>{st.style.transform=`perspective(800px) rotateY(${(v.clientX/innerWidth-.5)*20}deg) rotateX(${(.5-v.clientY/innerHeight)*14}deg)`});
+$('hAdd').addEventListener('click',()=>{replay($('cartLink'),'bump');for(let i=0;i<60;i++){const e=px();e.style.left='50%';e.style.top='55%';e.style.background=['#ffd76a','#fff','#7dffb0','#7fd8ff'][i%4];const x=(Math.random()-.5)*innerWidth,y=-Math.random()*innerHeight*.5;e.animate([{},{transform:`translate(${x*.7}px,${y}px) rotate(300deg)`,opacity:1},{transform:`translate(${x}px,${y+400}px) rotate(600deg)`,opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>e.remove()}})}
+const API_KEY='AIzaSyA64c5wDYNMNUVogTPbQPDnDWO8aC_lWio',PROJECT='zex-mc'; // من إعدادات مشروع Firebase
+const DB='https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents';
+const post=(u,b,t)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json',...(t&&{Authorization:'Bearer '+t})},body:JSON.stringify(b)});
+function log(type){if(API_KEY&&PROJECT)post(DB+'/events?key='+API_KEY,{fields:{type:{stringValue:type},at:{timestampValue:new Date().toISOString()}}}).catch(()=>{})}
+log('visit');
+async function stats(t){const r=await post(DB+':runQuery',{structuredQuery:{from:[{collectionId:'events'}],orderBy:[{field:{fieldPath:'at'},direction:'DESCENDING'}],limit:500}},t);if(!r.ok)throw 0;
+const ev=(await r.json()).filter(x=>x.document).map(x=>({t:x.document.fields.type.stringValue,d:new Date(x.document.fields.at.timestampValue)})),v=ev.filter(x=>x.t==='visit');
+const row=(a,b)=>{const l=el('div','','line');l.append(el('span',a),el('span',String(b)));return l};
+$('stats').replaceChildren(row('زيارات اليوم',v.filter(x=>x.d.toDateString()===new Date().toDateString()).length),row('الزيارات (من آخر 500 حدث)',v.length),row('محاولات دخول فاشلة',ev.length-v.length),...v.slice(0,10).map(x=>row('زيارة',x.d.toLocaleString('ar-IQ'))))}
+$('login').onsubmit=async e=>{e.preventDefault();if(!API_KEY||!PROJECT){$('lmsg').textContent='تسجيل الدخول ما تفعّل بعد.';return}
+$('lmsg').textContent='جاري التحقق…';
+try{const r=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API_KEY,{email:$('em').value,password:$('pw').value,returnSecureToken:true});if(!r.ok)throw 0;
+await stats((await r.json()).idToken);$('login').hidden=true;$('panel').hidden=false;$('lmsg').textContent='';e.target.reset()}catch(x){log('fail');$('lmsg').textContent='ما تم الدخول.'}};
+$('out').onclick=()=>{$('panel').hidden=true;$('login').hidden=false;$('stats').replaceChildren()};
+</script>
+</body>
+</html>
